@@ -10,9 +10,9 @@ Visitors pick Student or Business and leave their email. The form posts to the G
 |---|---|
 | `index.html` | The page. The `gigsiswa-api` meta tag sets which API the form posts to. |
 | `styles.css` | Styles. Colours and fonts follow the app's `design/tokens.json` (navy, teal, coral; Poppins and Inter). |
-| `main.js` | The sign-up form: checks the email, posts it, shows the result. |
-| `main.test.mjs` | Tests for the form logic (`node --test`). |
-| `assets/` | Mascot, favicon, Apple touch icon and the 1200×630 share image (`og-image.png`). |
+| `main.js` | The student/business switch and the sign-up form: checks the email, posts it, shows the result. |
+| `main.test.mjs` | Tests for the form and switch logic (`node --test`). |
+| `assets/` | Student mascot, shop owner, favicon, Apple touch icon and the 1200×630 share image (`og-image.png`). |
 
 ## Run it locally
 
