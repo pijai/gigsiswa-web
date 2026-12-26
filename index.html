@@ -5,15 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>GigSiswa · Gig jobs for university students in Malaysia</title>
   <meta name="description" content="GigSiswa connects university students with businesses for short, hourly shifts. Launching soon. Leave your email to hear first.">
-  <meta name="theme-color" content="#0B1F3A">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F2440" media="(prefers-color-scheme: dark)">
   <!-- Where the sign-up form posts. Staging API for now; change for production. -->
   <meta name="gigsiswa-api" content="https://api.staging.gigsiswa.com">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="GigSiswa · Kelas habis? Poket kering?">
-  <meta property="og:description" content="Gig jobs for university students, short shifts for businesses. Launching soon.">
+  <meta property="og:title" content="GigSiswa · One Platform, Two Communities">
+  <meta property="og:description" content="Flexible gigs for students. Extra hands for your business. Launching soon.">
   <meta property="og:image" content="https://gigsiswa.com/assets/og-image.png">
   <meta property="og:url" content="https://gigsiswa.com/">
   <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image:alt" content="GigSiswa: One Platform, Two Communities. A student and a shop owner. Launching soon.">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,82 +25,118 @@
   <script type="module" src="main.js"></script>
 </head>
 <body>
-<header class="top">
+<!-- Drawings used more than once, or too long to sit in the copy. Colours come from styles.css. -->
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="i-spark" viewBox="0 0 48 48"><path class="spark" d="M9 26 5 9M22 24l9-16M29 34l14-6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path class="ln" d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 48 48"><path fill="currentColor" d="M24 9 3 19l21 10 21-10zM12 27v8c0 3 6 6 12 6s12-3 12-6v-8l-12 6z"/><path class="ln" d="M43 20v13"/></symbol>
+  <symbol id="i-shop" viewBox="0 0 48 48"><path class="ln" d="M8 8h32l4 11H4zM8 24v17h32V24M20 41V30h9v11M16 8l-2 11M32 8l2 11M4 19c0 7 10 7 10 0 0 7 10 7 10 0 0 7 10 7 10 0 0 7 10 7 10 0"/></symbol>
+  <symbol id="i-bush" viewBox="0 0 220 110"><path class="bush" d="M4 112C-4 82 22 66 44 74 46 40 92 26 112 52c24-20 60-6 60 24 24-6 46 12 44 36z"/><path class="bush-in" d="M34 112c0-20 22-28 36-16 8-22 42-22 48 2 16-12 38-4 40 14z"/></symbol>
+</svg>
+
+<header class="top" id="top">
   <div class="wrap">
-    <a class="mark" href="#top" aria-label="GigSiswa home"><span class="g">Gig</span><span class="s">Sisw</span><span class="a">a</span></a>
-    <span class="badge"><span class="dot" aria-hidden="true"></span>Something exciting is loading</span>
+    <div class="brand">
+      <a class="mark" href="#top" aria-label="GigSiswa home"><span class="g">Gig</span><span class="s">Sisw</span><span class="a">a</span></a>
+      <span class="tagline">Your Time. Your Gig. Your Money.</span>
+    </div>
+    <nav aria-label="Main">
+      <a href="#top" aria-current="page">Home</a>
+      <a href="#join" data-audience="STUDENT">Find Gigs</a>
+      <a href="#join" data-audience="BUSINESS">Post a Gig</a>
+      <a href="#how">How It Works</a>
+      <a href="mailto:support@gigsiswa.com">Support</a>
+    </nav>
+    <div class="actions">
+      <span class="badge"><span class="dot" aria-hidden="true"></span>Launching soon</span>
+      <a class="btn btn-business btn-small" href="#join">Join the waitlist</a>
+    </div>
   </div>
 </header>
 
-<main id="top">
+<main>
   <section class="hero">
-    <div class="wrap">
-      <div class="hero-copy">
-        <h1>Kelas habis? <span class="hl">Poket kering?</span></h1>
-        <p class="sub">Turn your free time into income.</p>
-        <p class="lede">Assignment tak habis, duit poket makin nipis? <strong>GigSiswa</strong> connects university students with businesses that need extra hands for short, hourly shifts. Got free time? Turn it into earning time.</p>
-        <div class="ctas">
-          <a class="btn btn-primary" href="#join" data-audience="STUDENT">I'm interested 🙋</a>
-          <a class="btn btn-ghost" href="#join" data-audience="BUSINESS">Got a business? Let's talk</a>
-        </div>
-        <div class="loader" role="img" aria-label="GigSiswa is still being built">
-          <div class="loader-label"><span>Loading your next side hustle…</span><b>Launching soon</b></div>
-          <div class="bar"><i></i></div>
-          <small>Meanwhile, jangan habiskan duit dulu. 😂</small>
-        </div>
-      </div>
+    <svg class="scene campus" viewBox="0 0 360 230" aria-hidden="true">
+      <path class="cloud" d="M196 70c0-16 22-20 28-8 8-16 36-12 38 6 16-2 26 6 26 18h-104c-4-8 2-16 12-16z"/>
+      <path class="wall" d="M0 118h240v112H0zM84 66h64v164H84z"/><path class="roof" d="M0 96h84v24H0zM148 96h84l14 24h-98zM76 68l40-42 40 42z"/>
+      <path class="edge" d="M116 26V6l18 6-18 6"/><circle class="face" cx="116" cy="92" r="17"/><path class="edge" d="M116 81v11l8 5"/>
+      <path class="pane" d="M14 138h20v28H14zM46 138h20v28H46zM166 138h20v28h-20zM200 138h20v28h-20zM102 150h28v80h-28z"/>
+    </svg>
+    <svg class="scene store" viewBox="0 0 360 230" aria-hidden="true">
+      <path class="cloud" d="M36 70c0-16 22-20 28-8 8-16 36-12 38 6 16-2 26 6 26 18H24c-4-8 2-16 12-16z"/>
+      <path class="wall" d="M150 80h210v150H150z"/><path class="pane" d="M168 128h70v70h-70zM256 128h50v102h-50zM324 128h36v70h-36z"/>
+      <path class="roof" d="M162 48h198v48H142z"/><path class="wall" d="M196 48h34l-6 48h-38zM264 48h34v48h-36zM332 48h28v48h-26z"/>
+    </svg>
 
-      <div class="stage" aria-hidden="true">
-        <div class="disc"><img src="assets/mascot.png" alt="" width="560" height="462"></div>
-        <span class="chip c1">💸 Duit poket: <em>Recharging…</em></span>
-        <span class="chip c2">🎓 Student mode: <em>ON</em></span>
-        <span class="chip c3">🔥 Side hustle: <em>Incoming…</em></span>
-        <div class="gig">
-          <span class="tag">Example shift</span>
-          <h3>Event crew · Mid Valley</h3>
-          <p class="meta">Sat, 9:00 am – 3:00 pm · 6 hours<br>Verified students only</p>
-          <div class="pay"><strong>RM 14.00/hr</strong><span>RM 84.00 total</span></div>
-        </div>
+    <div class="intro wrap">
+      <h1>One Platform, Two <span class="swash">Communities<svg class="sparks" aria-hidden="true"><use href="#i-spark"/></svg></span></h1>
+      <p class="sub">Flexible gigs for students. Extra hands for your business.</p>
+      <div class="switch" role="group" aria-label="Who are you?">
+        <button type="button" data-audience="STUDENT" aria-pressed="true"><svg aria-hidden="true"><use href="#i-cap"/></svg>For Students</button>
+        <button type="button" data-audience="BUSINESS" aria-pressed="false"><svg aria-hidden="true"><use href="#i-shop"/></svg>For Vendors / Businesses</button>
       </div>
+    </div>
+
+    <div class="panels" id="panels" data-chosen="STUDENT">
+      <article class="panel student">
+        <div class="figure" aria-hidden="true">
+          <img src="assets/mascot.png" alt="" width="560" height="462">
+          <svg class="bush-l"><use href="#i-bush"/></svg>
+        </div>
+        <div class="copy">
+          <h2 class="sticker"><span>Kelas habis?</span> <span>Poket kering?</span><svg class="sparks" aria-hidden="true"><use href="#i-spark"/></svg></h2>
+          <p class="point">Turn your free time into income.</p>
+          <p>Find flexible gigs, part-time jobs and short-term opportunities that fit your class schedule.</p>
+          <a class="btn btn-primary" href="#join" data-audience="STUDENT">Find a Gig <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <small>Not open yet. Join the waitlist and hear first.</small>
+        </div>
+      </article>
+
+      <article class="panel biz">
+        <div class="copy">
+          <h2 class="sticker"><span>Bisnes sibuk?</span> <span>Staff tak cukup?</span><svg class="sparks" aria-hidden="true"><use href="#i-spark"/></svg></h2>
+          <p class="point">Extra hands. Less hassle.</p>
+          <p>Find verified university students for part-time, weekend or peak-hour support, anytime you need.</p>
+          <a class="btn btn-business" href="#join" data-audience="BUSINESS">Post a Gig <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <small>Not open yet. Join the waitlist and hear first.</small>
+        </div>
+        <div class="figure" aria-hidden="true">
+          <svg class="stall" viewBox="0 0 300 400">
+            <path class="glass" d="M60 90h240v310H60z"/><path class="post" d="M44 90h20v310H44z"/>
+            <path class="awn" d="M56 20h244v80H30z"/><path class="awn-w" d="M106 20h48l-10 80H86zM204 20h48v80h-52z"/>
+            <path class="awn" d="M30 100h56a28 26 0 0 1-56 0zM144 100h56a28 26 0 0 1-56 0zM252 100h56a28 26 0 0 1-56 0z"/><path class="awn-w" d="M86 100h58a29 26 0 0 1-58 0zM200 100h52a26 26 0 0 1-52 0z"/>
+            <path class="string" d="m238 172 20-30 20 30"/><rect class="sign" x="222" y="170" width="72" height="42" rx="6"/><text x="258" y="198" text-anchor="middle">OPEN</text>
+          </svg>
+          <img src="assets/business.webp" alt="" width="554" height="901">
+          <svg class="bush-r"><use href="#i-bush"/></svg>
+        </div>
+      </article>
     </div>
   </section>
 
-  <section class="duo" aria-label="Who GigSiswa is for">
-    <div class="wrap">
-      <article class="side student">
-        <span class="who">For students</span>
-        <h2>Your free time has earning potential.</h2>
-        <p>No more asking "ada kerja kosong tak?" in every group chat. Pick shifts that fit around your classes, close to campus.</p>
-        <ul>
-          <li>Short, hourly shifts: cafés, events, retail, warehouses</li>
-          <li>See the pay per hour before you accept</li>
-          <li>Hours approved, duit masuk your bank account</li>
-        </ul>
-      </article>
-      <article class="side biz" id="business">
-        <span class="who">For businesses</span>
-        <h2>Your next helping hand is closer than you think.</h2>
-        <p>Short of crew this weekend? Post a shift and get matched with verified university students.</p>
-        <ul>
-          <li>Every student is verified with a student card and MyKad</li>
-          <li>Students check in at your premises with a QR code</li>
-          <li>Pay only for the hours worked, with an invoice for every booking</li>
-        </ul>
-      </article>
-    </div>
+  <section class="perks wrap" aria-label="Why GigSiswa">
+    <ul>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path class="c-coral" d="M24 4 7 10v13c0 11 8 18 17 21 9-3 17-10 17-21V10z"/><path class="ln" d="m16 24 6 6 11-12"/></svg>
+        <div><h3>Verified Students</h3><p>Student verification for a safer platform</p></div></li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><rect class="c-paper" x="6" y="9" width="36" height="33" rx="5"/><path class="c-coral" d="M6 19v-5a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5v5z"/><path class="ln" d="M15 5v8M33 5v8M14 27h4M22 27h4M30 27h4M14 34h4M22 34h4"/></svg>
+        <div><h3>Flexible &amp; On-Demand</h3><p>Short-term, part-time and event-based gigs</p></div></li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path class="c-coral" d="M28 3 10 27h12l-4 18 20-26H25z"/></svg>
+        <div><h3>Easy to Use</h3><p>Post, accept and manage gigs in one place</p></div></li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path class="c-coral" d="m9 15 25-10 4 10z"/><rect class="c-teal" x="5" y="14" width="38" height="28" rx="6"/><path class="c-coral" d="M43 23H33a5 5 0 0 0 0 10h10z"/></svg>
+        <div><h3>Secure Payment</h3><p>Transparent and trackable payouts</p></div></li>
+    </ul>
   </section>
 
-  <section class="route" aria-labelledby="route-title">
-    <div class="wrap">
-      <div class="route-head">
-        <h2 id="route-title">From free period to payday</h2>
-        <p>How a shift works for students once GigSiswa launches.</p>
-      </div>
-      <ol class="steps">
-        <li><h3>Sign up and get verified</h3><p>Register with your university email, then upload your student card and MyKad once.</p></li>
-        <li><h3>Pick a shift</h3><p>Browse gigs near you with the hours and pay shown upfront. Accept the ones that fit.</p></li>
-        <li><h3>Check in with QR</h3><p>Scan the business's code when you arrive. Your hours start counting.</p></li>
-        <li><h3>Get paid</h3><p>The business approves your hours and your earnings are paid to your bank account.</p></li>
+  <section class="how" id="how" aria-labelledby="how-title">
+    <div class="how-box">
+      <h2 id="how-title">How GigSiswa Works</h2>
+      <ol>
+        <li><svg viewBox="0 0 96 72" aria-hidden="true"><rect class="c-navy" x="14" y="6" width="68" height="48" rx="6"/><rect class="c-teal" x="20" y="12" width="56" height="36" rx="2"/><path class="c-paper" d="M4 54h88l-6 12H10z"/><text x="48" y="39" text-anchor="middle">G</text></svg>
+          <div><h3>Post or Find a Gig</h3><p>Vendors post a gig. Students browse and pick.</p></div></li>
+        <li><svg viewBox="0 0 96 72" aria-hidden="true"><rect class="c-paper" x="22" y="8" width="52" height="60" rx="7"/><rect class="c-coral" x="36" y="3" width="24" height="12" rx="4"/><path class="ln" d="M46 29h18M46 43h18M46 57h12"/><path class="ln tick" d="m30 28 3 4 6-7M30 42l3 4 6-7M30 56l3 4 6-7"/></svg>
+          <div><h3>Work &amp; Approve</h3><p>Complete the work and get it approved.</p></div></li>
+        <li><svg viewBox="0 0 96 72" aria-hidden="true"><path class="c-paper" d="m26 24 36-20 12 20z"/><rect class="c-teal" x="14" y="20" width="66" height="46" rx="8"/><path class="c-coral" d="M80 34H64a9 9 0 0 0 0 18h16z"/></svg>
+          <div><h3>Get Paid</h3><p>Your pay goes to your bank account on the weekly pay day.</p></div></li>
       </ol>
     </div>
   </section>
@@ -141,6 +179,7 @@
 <footer>
   <div class="wrap">
     <p class="tag">Your Time. Your Gig. <span>Your Money.</span></p>
+    <a href="mailto:support@gigsiswa.com">support@gigsiswa.com</a>
     <small>© 2026 GigSiswa · Made in Malaysia for siswa and the businesses that need them</small>
   </div>
 </footer>

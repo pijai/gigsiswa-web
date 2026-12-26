@@ -20,6 +20,16 @@ export function doneMessage(audience, email) {
     : `We'll email ${email} when GigSiswa launches. Get ready to cari gig!`;
 }
 
+const PLACEHOLDERS = { STUDENT: 'you@student.uitm.edu.my', BUSINESS: 'you@yourbusiness.com.my' };
+
+/** Pick a side everywhere at once: the form, the hero switch and the highlighted panel. */
+export function choose(doc, audience) {
+  doc.querySelector(`input[name="audience"][value="${audience}"]`).checked = true;
+  doc.getElementById('email').placeholder = PLACEHOLDERS[audience];
+  doc.getElementById('panels').dataset.chosen = audience;
+  doc.querySelectorAll('.switch button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.audience === audience)));
+}
+
 function wire() {
   const form = document.getElementById('join-form');
   if (!form) return;
@@ -28,17 +38,13 @@ function wire() {
   const email = document.getElementById('email');
   const error = document.getElementById('join-error');
   const submit = document.getElementById('join-submit');
-  const placeholders = { STUDENT: 'you@student.uitm.edu.my', BUSINESS: 'you@yourbusiness.com.my' };
   const audience = () => form.querySelector('input[name="audience"]:checked').value;
-  const choose = (value) => {
-    const radio = form.querySelector(`input[name="audience"][value="${value}"]`);
-    if (radio) radio.checked = true;
-    email.placeholder = placeholders[value];
-  };
 
-  form.querySelectorAll('input[name="audience"]').forEach((r) => r.addEventListener('change', () => choose(audience())));
-  // The hero buttons jump to the form with the right audience picked.
-  document.querySelectorAll('a[data-audience]').forEach((a) => a.addEventListener('click', () => choose(a.dataset.audience)));
+  form.querySelectorAll('input[name="audience"]').forEach((r) => r.addEventListener('change', () => choose(document, audience())));
+  // Browsers can restore the last pick after a reload; bring the rest of the page in line.
+  choose(document, audience());
+  // The switch, nav and panel buttons also pick the audience in the form.
+  document.querySelectorAll('[data-audience]').forEach((el) => el.addEventListener('click', () => choose(document, el.dataset.audience)));
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
